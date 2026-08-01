@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Together Forever ❤️ Maryam</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&family=Great+Vibes&family=Reem+Kufi:wght@700&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Cairo', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #0d0614, #210d33, #43123d);
+            color: #fff;
+            min-height: 120vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            overflow-x: hidden;
+            position: relative;
+            padding: 40px 0;
+        }
+
+        /* القلوب المتطايرة */
+        .heart {
+            position: fixed;
+            bottom: -20px;
+            color: rgba(255, 117, 140, 0.6);
+            font-size: 22px;
+            animation: floatUp linear infinite;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(0) scale(0.8); opacity: 1; }
+            100% { transform: translateY(-100vh) scale(1.3); opacity: 0; }
+        }
+
+        /* شاشة كلمة السر */
+        #passcodeScreen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #0d0614;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            padding: 20px;
+        }
+
+        #passcodeScreen input {
+            padding: 12px 20px;
+            border-radius: 25px;
+            border: 1px solid #ff758c;
+            background: rgba(255,255,255,0.1);
+            color: white;
+            text-align: center;
+            margin: 15px 0;
+            font-size: 1.1rem;
+            outline: none;
+            width: 250px;
+        }
+
+        /* الكارت الرئيسي */
+        .card {
+            background: rgba(255, 255, 255, 0.07);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            padding: 40px 25px;
+            border-radius: 25px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6);
+            max-width: 450px;
+            width: 90%;
+            z-index: 10;
+            position: relative;
+            transition: transform 0.8s ease, opacity 0.8s ease;
+        }
+
+        .page {
+            display: none;
+            animation: fadeIn 0.6s ease-in-out forwards;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .main-title {
+            font-family: 'Great Vibes', cursive;
+            font-size: 3.5rem;
+            color: #ff758c;
+            text-shadow: 0 0 15px rgba(255, 117, 140, 0.6);
+            margin-bottom: 20px;
+            direction: ltr;
+        }
+
+        .age-badge {
+            font-family: 'Reem Kufi', sans-serif;
+            font-size: 4rem;
+            color: #ff758c;
+            text-shadow: 0 0 20px rgba(255, 117, 140, 0.8);
+            margin: 10px 0;
+        }
+
+        .message-box {
+            font-size: 1.15rem;
+            line-height: 1.9;
+            color: #eaeaea;
+            margin: 25px 0;
+            background: rgba(0, 0, 0, 0.25);
+            padding: 20px;
+            border-radius: 15px;
+            border-right: 4px solid #ff758c;
+            min-height: 100px;
+            text-align: right;
+        }
+
+        .cursor {
+            display: inline-block;
+            width: 2px;
+            height: 1.1rem;
+            background-color: #ff758c;
+            animation: blink 0.7s infinite;
+        }
+
+        @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
+
+        /* الأزرار */
+        .btn {
+            background: linear-gradient(45deg, #ff758c, #ff7eb3);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 5px 20px rgba(255, 117, 140, 0.4);
+            transition: all 0.3s ease;
+            margin: 10px 5px;
+        }
+
+        .btn-destroy {
+            background: linear-gradient(45deg, #ff416c, #ff4b2b);
+            box-shadow: 0 5px 20px rgba(255, 65, 108, 0.5);
+        }
+
+        .btn-restore {
+            background: linear-gradient(45deg, #11998e, #38ef7d);
+            box-shadow: 0 5px 20px rgba(56, 239, 125, 0.5);
+            display: none;
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 999;
+            font-size: 1.3rem;
+            padding: 15px 40px;
+        }
+
+        /* تصميم سحابة حقيقي بواقعية ثلاثية الأبعاد */
+        .real-cloud-popup {
+            position: fixed;
+            bottom: -200px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 320px;
+            height: 120px;
+            background: rgba(255, 255, 255, 0.92);
+            border-radius: 100px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3),
+                        inset 0 -10px 15px rgba(200, 200, 225, 0.5),
+                        0 0 25px rgba(255, 117, 140, 0.4);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 500;
+            transition: bottom 0.7s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            padding: 20px;
+        }
+
+        .real-cloud-popup::before, .real-cloud-popup::after {
+            content: '';
+            position: absolute;
+            background: rgba(255, 255, 255, 0.92);
+            border-radius: 50%;
+        }
+
+        .real-cloud-popup::before {
+            width: 140px;
+            height: 140px;
+            top: -60px;
+            left: 40px;
+            box-shadow: inset 0 10px 10px rgba(255,255,255,0.8);
+        }
+
+        .real-cloud-popup::after {
+            width: 110px;
+            height: 110px;
+            top: -45px;
+            right: 40px;
+        }
+
+        .cloud-text {
+            position: relative;
+            z-index: 10;
+            color: #210d33;
+            font-weight: 800;
+            font-size: 1.05rem;
+            text-align: center;
+            line-height: 1.5;
+        }
+
+        .real-cloud-popup.show {
+            bottom: 40px;
+        }
+
+        /* تأثير التدمير والكسر الواقعي */
+        .destroy-animation {
+            animation: shatter 1s forwards ease-in-out;
+        }
+
+        @keyframes shatter {
+            0% { transform: scale(1) rotate(0deg); }
+            20% { transform: scale(1.05) rotate(-5deg); }
+            40% { transform: scale(0.95) rotate(5deg); }
+            100% { transform: translateY(600px) rotate(45deg) scale(0.1); opacity: 0; }
+        }
+
+        /* النافذة المنبثقة للمفاجأة */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.85);
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            backdrop-filter: blur(8px);
+        }
+
+        .modal-content {
+            background: #180926;
+            padding: 30px 20px;
+            border-radius: 20px;
+            border: 1px solid #ff758c;
+            max-width: 380px;
+            width: 85%;
+            box-shadow: 0 0 30px rgba(255, 117, 140, 0.5);
+            animation: popIn 0.4s ease-out;
+        }
+
+        .message-2 {
+            font-size: 1.15rem;
+            line-height: 1.8;
+            color: #fff;
+            margin: 15px 0;
+        }
+
+        .close-btn {
+            background: #ff758c;
+            border: none;
+            padding: 8px 25px;
+            color: white;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 0.95rem;
+            margin-top: 10px;
+        }
+
+        @keyframes popIn {
+            from { transform: scale(0.7); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+
+    <audio id="bgMusic" loop preload="auto">
+        <source src="song.mp3" type="audio/mpeg">
+    </audio>
+
+    <div id="passcodeScreen">
+        <h2 style="color: #ff758c; font-size: 1.8rem;">سر بيننا 🔒</h2>
+        <p style="margin-top: 10px; color: #ddd;">اكتبي الكلمة السحرية عشان تفتحي الموقع:</p>
+        <input type="text" id="passInput" placeholder="Enter passcode...">
+        <button class="btn" onclick="checkPasscode()">دخول ✨</button>
+        <p id="passErr" style="color: #ff4d4d; font-size: 0.9rem; margin-top: 10px;"></p>
+    </div>
+
+    <button id="restoreBtn" class="btn btn-restore" onclick="restoreEverything()">إرجاع 🔄❤️</button>
+
+    <div class="card" id="mainCard">
+        <div id="page1" class="page active">
+            <h1 class="main-title">Together Forever</h1>
+
+            <div class="message-box">
+                <span id="typedText"></span><span class="cursor"></span>
+            </div>
+
+            <button class="btn" onclick="nextPage()">التالي ➡️</button>
+            <button class="btn btn-destroy" onclick="destroyEverything()">تدمير 💥</button>
+        </div>
+
+        <div id="page2" class="page">
+            <h1 class="main-title">Sweet 15</h1>
+            
+            <div class="age-badge">15 🎉</div>
+            <p style="color: #ff758c; font-size: 1.2rem; font-weight: bold;">أتممتِ الـ 15 عاماً ✨</p>
+
+            <div class="message-box" style="min-height: auto; text-align: center;">
+                كل سنة وأنتي أجمل بنت في الدنيا، وبداية سنة جديدة حلوة شبه قلبك المليان جمال ولطافة 💖.
+            </div>
+
+            <button class="btn" onclick="openSurprise()">اضغطي هنا للمفاجأة 🫀</button>
+            <button class="btn btn-destroy" onclick="destroyEverything()">تدمير 💥</button>
+        </div>
+    </div>
+
+    <div class="real-cloud-popup" id="scrollCloud">
+        <div class="cloud-text">يارب أكون اول واحد يهنئك ب عيد ميلادك ☁️❤️</div>
+    </div>
+
+    <div class="modal" id="surpriseModal">
+        <div class="modal-content">
+            <h2 id="modalTitle" style="color: #ff758c;">يا عمري 🫀🫂</h2>
+            <p id="modalBody" class="message-2">
+                بس خليكي متأكده ان أنا بحبك أكتر من أي حد ، حبي ليكي فوق كل التوقعات ، وعمري م هستغنا عنك أبداً ي عمري 🫀🫂.
+            </p>
+            <button class="close-btn" onclick="closeSurprise()">بحبك 💖</button>
+        </div>
+    </div>
+
+    <script>
+        // التحقق من كلمة السر
+        function checkPasscode() {
+            const input = document.getElementById("passInput").value.trim().toLowerCase();
+            if(input === "i love you") {
+                document.getElementById("passcodeScreen").style.display = "none";
+                var audio = document.getElementById("bgMusic");
+                audio.play().catch(e => console.log("Audio play error:", e));
+                typeWriter();
+            } else {
+                document.getElementById("passErr").innerText = "كلمة السر غلط! جربي تاني 😉";
+            }
+        }
+
+        // تأثير كتابة النص حرف بحرف
+        const fullMessage = "صح انا مش هقدر اجبلك هديه زي اللي عندك ، بس المسافات تُحكمنا ولو انا معاكِ لو أطول اجيبلك هدايا العالم كلها عندك هجبهالك...آسف 😔🤎.";
+        let charIndex = 0;
+
+        function typeWriter() {
+            if (charIndex < fullMessage.length) {
+                document.getElementById("typedText").innerHTML += fullMessage.charAt(charIndex);
+                charIndex++;
+                setTimeout(typeWriter, 40);
+            }
+        }
+
+        // الانتقال للصفحة الثانية
+        function nextPage() {
+            document.getElementById("page1").classList.remove("active");
+            document.getElementById("page2").classList.add("active");
+        }
+
+        // إظهار السحابة عند النزول لأسفل (Scroll)
+        window.onscroll = function() {
+            const cloud = document.getElementById("scrollCloud");
+            if (window.scrollY > 40) {
+                cloud.classList.add("show");
+            } else {
+                cloud.classList.remove("show");
+            }
+        };
+
+        // وظيفة التدمير الواقعية
+        function destroyEverything() {
+            const card = document.getElementById("mainCard");
+            card.classList.add("destroy-animation");
+            setTimeout(() => {
+                card.style.display = "none";
+                document.getElementById("restoreBtn").style.display = "block";
+            }, 800);
+        }
+
+        // وظيفة الإرجاع وإظهار الرسالة
+        function restoreEverything() {
+            const card = document.getElementById("mainCard");
+            card.classList.remove("destroy-animation");
+            card.style.display = "block";
+            document.getElementById("restoreBtn").style.display = "none";
+
+            // إظهار الرسالة العاطفية المنبثقة
+            document.getElementById("modalTitle").innerText = "وعد مني ❤️";
+            document.getElementById("modalBody").innerText = "عمري ما هبعد عنك حتى لو غلطتي ألف غلط ، عمري ما اسيبك ل غيري 🫀🫂";
+            document.getElementById("surpriseModal").style.display = "flex";
+        }
+
+        // إنشاء القلوب المتطايرة
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            heart.innerHTML = '❤️';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDuration = Math.random() * 3 + 2 + 's';
+            document.body.appendChild(heart);
+
+            setTimeout(() => { heart.remove(); }, 5000);
+        }
+
+        setInterval(createHeart, 350);
+
+        // التحكم في نافذة المفاجأة
+        function openSurprise() {
+            document.getElementById("modalTitle").innerText = "يا عمري 🫀🫂";
+            document.getElementById("modalBody").innerText = "بس خليكي متأكده ان أنا بحبك أكتر من أي حد ، حبي ليكي فوق كل التوقعات ، وعمري م هستغنا عنك أبداً ي عمري 🫀🫂.";
+            document.getElementById("surpriseModal").style.display = "flex";
+            var audio = document.getElementById('bgMusic');
+            audio.play();
+        }
+
+        function closeSurprise() {
+            document.getElementById("surpriseModal").style.display = "none";
+        }
+    </script>
+</body>
+</html>
+
+
